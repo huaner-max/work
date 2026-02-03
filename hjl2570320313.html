@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>2D Transform 3D Cube</title>
+  <style>
+    .cube-container {
+      position: relative;
+      width: 400px;
+      height: 400px;
+      margin: 100px auto;
+    }
+
+    .face {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border: 1px solid #fff;
+      text-align: center;
+      line-height: 200px;
+      font-size: 24px;
+      color: white;
+      animation-duration: 2s;
+      animation-timing-function: ease-out;
+      animation-fill-mode: forwards;
+    }
+
+    /* 正面：红色，保持原始位置 */
+    .front {
+      background: red;
+      transform: translate(-100px, 100px) skewY(45deg);
+      animation-name: frontMove;
+    }
+
+    @keyframes frontMove {
+      to {
+        transform: skewX(1deg);
+      }
+    }
+
+    /* 上面：绿色，通过skewX扭曲+translateY位移实现顶面效果 */
+    .top {
+      background: green;
+      opacity: 90%;
+      transform: skewX(-32deg) translateY(-70px) scaleY(0.3);
+      transform-origin: top center;
+      z-index: 2;
+      /* 顶面虚线辅助线 */
+      border-top: 1px dashed #fff;
+      border-right: 1px dashed #fff;
+      animation-name: topMove;
+    }
+
+    @keyframes topMove {
+      to {
+        transform: skewX(-45deg) translateY(-100px) scaleY(0.5);
+      }
+    }
+
+    /* 右面：灰色，通过skewY扭曲+translateX位移实现右面效果 */
+    .right {
+      background: grey;
+      opacity: 90%;
+      transform: skewY(30deg) translateX(60px) scaleX(0.2);
+      transform-origin: right center;
+      z-index: 3;
+      /* 右面虚线辅助线 */
+      border-bottom: 1px dashed #fff;
+      border-right: 1px dashed #fff;
+      animation-name: rightMove;
+    }
+
+    @keyframes rightMove {
+      to {
+        transform: skewY(-45deg) translateX(100px) scaleX(0.5);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cube-container">
+    <div class="face front">正面</div>
+    <div class="face top">上面</div>
+    <div class="face right">右面</div>
+  </div>
+</body>
+
+</html>
